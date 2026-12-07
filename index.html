@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,15 +13,6 @@
           fontFamily: {
             sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          },
-          colors: {
-            brand: {
-              purple: '#7E22CE',
-              violet: '#9333EA',
-              electric: '#A855F7',
-              soft: '#C084FC',
-              glow: '#E9D5FF'
-            }
           }
         }
       }
@@ -36,9 +27,8 @@
       --text-secondary: #6E6E73;
       --border-subtle: rgba(17, 17, 27, 0.08);
       --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(126, 34, 206, 0.14);
-      --accent-purple: #7E22CE;
-      --accent-electric: #A855F7;
+      --glass-bubble-bg: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(126, 34, 206, 0.16);
       --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
       --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -51,9 +41,8 @@
       --text-secondary: #A1A1A6;
       --border-subtle: rgba(255, 255, 255, 0.10);
       --glass-bg: rgba(28, 28, 30, 0.72);
-      --glass-border: rgba(168, 85, 247, 0.24);
-      --accent-purple: #A855F7;
-      --accent-electric: #C084FC;
+      --glass-bubble-bg: rgba(34, 24, 52, 0.56);
+      --glass-border: rgba(168, 85, 247, 0.28);
     }
 
     body {
@@ -69,6 +58,28 @@
       -webkit-backdrop-filter: saturate(180%) blur(24px);
       border: 1px solid var(--glass-border);
       transition: background-color 0.4s var(--smooth-ease), border-color 0.4s var(--smooth-ease), box-shadow 0.4s var(--smooth-ease);
+    }
+
+    .liquid-bubble {
+      position: relative;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.16), var(--glass-bubble-bg) 45%, rgba(192, 132, 252, 0.12));
+      backdrop-filter: saturate(200%) blur(28px);
+      -webkit-backdrop-filter: saturate(200%) blur(28px);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -10px 24px rgba(126, 34, 206, 0.12),
+        0 20px 44px -16px rgba(126, 34, 206, 0.28);
+      transition: transform 0.45s var(--spring-ease), box-shadow 0.45s var(--smooth-ease), border-color 0.35s ease, background 0.45s var(--smooth-ease);
+    }
+
+    .liquid-bubble:hover {
+      transform: translateY(-3px) scale(1.01);
+      border-color: rgba(192, 132, 252, 0.55);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        inset 0 -12px 28px rgba(147, 51, 234, 0.18),
+        0 26px 56px -16px rgba(147, 51, 234, 0.36);
     }
 
     .spring-btn {
@@ -119,13 +130,9 @@
     .float-slow {
       animation: floatSlow 6s ease-in-out infinite;
     }
-
-    .dynamic-island {
-      transition: width 0.52s var(--spring-ease), padding 0.45s var(--spring-ease), border-radius 0.45s var(--spring-ease), box-shadow 0.4s ease, background-color 0.4s ease;
-    }
   </style>
 </head>
-<body class="antialiased selection:bg-purple-500/25 selection:text-purple-700 dark:selection:text-purple-200 pb-28">
+<body class="antialiased selection:bg-purple-500/25 selection:text-purple-700 dark:selection:text-purple-200 pb-16">
 
   <!-- Ambient Purple Glows -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
@@ -136,8 +143,8 @@
 
   <!-- Floating Liquid-Glass Top Navigation -->
   <header class="sticky top-4 z-40 px-4">
-    <nav class="max-w-5xl mx-auto liquid-glass rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 shadow-lg shadow-purple-950/5">
-      <a href="#" class="flex items-center gap-2.5 group">
+    <nav class="max-w-5xl mx-auto liquid-glass rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 shadow-lg shadow-purple-950/5">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
         <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-700 via-purple-600 to-fuchsia-400 flex items-center justify-center text-white font-semibold text-sm shadow-md shadow-purple-600/30 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
           w1
         </span>
@@ -145,20 +152,30 @@
       </a>
 
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--text-secondary)]">
-        <a href="#featured" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Featured</a>
-        <a href="#beats" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Catalog</a>
-        <a href="#craft" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Sound</a>
-        <a href="#contact" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Bookings</a>
+        <a href="#featured" data-i18n="nav_featured" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Spotify &amp; Viz</a>
+        <a href="#beats" data-i18n="nav_catalog" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Catalog</a>
+        <a href="#craft" data-i18n="nav_sound" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Sound</a>
+        <a href="#contact" data-i18n="nav_bookings" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Bookings</a>
       </div>
 
-      <div class="flex items-center gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- DE / EN Language Switcher -->
+        <button
+          id="lang-toggle"
+          type="button"
+          aria-label="Switch language EN/DE"
+          class="px-3 h-8 rounded-full text-xs font-semibold tracking-wide bg-purple-500/12 hover:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/25 spring-btn cursor-pointer"
+        >
+          <span id="lang-label">DE</span>
+        </button>
+
         <!-- Apple-Style Light/Dark Mode Toggle Switch -->
         <button
           id="theme-toggle"
           type="button"
           role="switch"
           aria-checked="false"
-          aria-label="Dark Mode umschalten"
+          aria-label="Toggle Dark Mode"
           class="relative w-14 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 border border-black/10 dark:border-white/15 p-1 flex items-center cursor-pointer spring-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
         >
           <span class="sr-only">Dark Mode</span>
@@ -167,11 +184,11 @@
             class="w-6 h-6 rounded-full bg-white dark:bg-purple-500 text-amber-500 dark:text-white shadow-sm flex items-center justify-center transform transition-transform duration-300 translate-x-0 dark:translate-x-6"
             style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);"
           >
-            <svg id="icon-sun" class="w-3.5 h-3.5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-3.5 h-3.5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
             </svg>
-            <svg id="icon-moon" class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </span>
@@ -180,14 +197,16 @@
         <button
           id="open-bio-btn"
           type="button"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-purple-500/25 text-purple-700 dark:text-purple-300 bg-purple-500/10 hover:bg-purple-500/15 spring-btn cursor-pointer"
+          data-i18n="bio_btn"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full text-xs font-medium border border-purple-500/25 text-purple-700 dark:text-purple-300 bg-purple-500/10 hover:bg-purple-500/15 spring-btn cursor-pointer"
         >
           Producer Bio
         </button>
 
         <a
           href="#contact"
-          class="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white bg-gradient-to-r from-purple-700 via-purple-600 to-fuchsia-600 shadow-md shadow-purple-600/25 spring-btn"
+          data-i18n="cta_work"
+          class="inline-flex items-center px-3.5 sm:px-4 h-8 rounded-full text-xs sm:text-sm font-medium text-white bg-gradient-to-r from-purple-700 via-purple-600 to-fuchsia-600 shadow-md shadow-purple-600/25 spring-btn"
         >
           Work with w1zard
         </a>
@@ -195,40 +214,38 @@
     </nav>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 space-y-24 sm:space-y-32">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 space-y-24 sm:space-y-28">
 
     <!-- Hero Section -->
     <section class="text-center space-y-6 reveal">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
         <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
-        Independent Music Producer &amp; Beatmaker
+        <span data-i18n="hero_badge">Independent Music Producer &amp; Beatmaker</span>
       </div>
 
       <h1 class="text-5xl sm:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.03]">
-        Sound designed with
-        <span class="bg-gradient-to-r from-purple-700 via-purple-500 to-fuchsia-500 dark:from-purple-400 dark:via-fuchsia-400 dark:to-purple-300 bg-clip-text text-transparent">
+        <span data-i18n="hero_title_1">Sound designed with</span>
+        <span data-i18n="hero_title_2" class="bg-gradient-to-r from-purple-700 via-purple-500 to-fuchsia-500 dark:from-purple-400 dark:via-fuchsia-400 dark:to-purple-300 bg-clip-text text-transparent">
           precision.
         </span>
       </h1>
 
-      <p class="max-w-2xl mx-auto text-base sm:text-xl text-[var(--text-secondary)] leading-relaxed">
-        w1zard craftet atmosphärische Melodien, tighte Drums und moderne Club- &amp; Trap-Produktionen — clean, fokussiert und gebaut für Künstler mit eigener Vision.
+      <p data-i18n="hero_sub" class="max-w-2xl mx-auto text-base sm:text-xl text-[var(--text-secondary)] leading-relaxed">
+        w1zard crafts atmospheric melodies, tight drums, and modern club &amp; trap productions — clean, focused, and built for artists with a distinct vision.
       </p>
 
       <div class="pt-2 flex flex-wrap items-center justify-center gap-3.5">
-        <button
-          id="hero-play-btn"
-          type="button"
-          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-purple-700 to-purple-600 shadow-lg shadow-purple-700/25 spring-btn cursor-pointer"
+        <a
+          href="#featured"
+          data-i18n="hero_cta_primary"
+          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-purple-700 to-purple-600 shadow-lg shadow-purple-700/25 spring-btn"
         >
-          <svg id="hero-play-icon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-            <polygon points="6 4 20 12 6 20 6 4"></polygon>
-          </svg>
-          <span id="hero-play-label">Play "mind control"</span>
-        </button>
+          Listen on Spotify
+        </a>
 
         <a
           href="#beats"
+          data-i18n="hero_cta_secondary"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-purple-500/40 spring-btn"
         >
           Explore Catalog
@@ -236,94 +253,46 @@
       </div>
     </section>
 
-    <!-- Featured Release + Player Switch (Custom Synth vs. Spotify Embed) -->
+    <!-- Featured Spotify Liquid-Glass Bubble + Live Visualizer Side-by-Side -->
     <section id="featured" class="reveal">
-      <div class="bento-card relative rounded-[32px] p-6 sm:p-10 overflow-hidden">
+      <div class="bento-card relative rounded-[34px] p-6 sm:p-9 overflow-hidden">
         <div class="spotlight-layer absolute inset-0"></div>
 
-        <div class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Interactive Purple Portal Canvas -->
-          <div class="lg:col-span-5 flex flex-col items-center">
-            <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-[28px] bg-[#0B0713] border border-purple-500/30 shadow-2xl shadow-purple-900/25 overflow-hidden flex items-center justify-center">
-              <canvas id="portal-canvas" width="320" height="320" class="w-full h-full"></canvas>
-              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 text-purple-200 border border-purple-400/25 backdrop-blur-md">
-                Featured Production
-              </div>
+        <div class="relative z-10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p data-i18n="feat_kicker" class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">
+                Official Spotify Stream &amp; Live Motion
+              </p>
+              <h2 data-i18n="feat_title" class="text-3xl sm:text-4xl font-semibold tracking-tight mt-1">
+                w1zard on Spotify
+              </h2>
             </div>
+
+            <button
+              id="viz-pulse-btn"
+              type="button"
+              class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-purple-500/12 hover:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/25 spring-btn cursor-pointer"
+            >
+              <span class="w-2 h-2 rounded-full bg-fuchsia-500 animate-ping"></span>
+              <span id="viz-mode-label" data-i18n="viz_boost">Boost Visualizer</span>
+            </button>
           </div>
 
-          <!-- Track Info + Segmented Player Switch -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">
-                  Latest Release · Dec 10, 2026
-                </p>
-                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mt-1">mind control</h2>
-                <p class="text-sm text-[var(--text-secondary)] mt-1">
-                  Produced by <span class="font-medium text-[var(--text-primary)]">w1zard</span> · 144 BPM · F Minor
-                </p>
-              </div>
-
-              <!-- Segmented Switch: Custom Synth vs Spotify Embed -->
-              <div
-                role="tablist"
-                aria-label="Player Modus"
-                class="relative inline-grid grid-cols-2 p-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-[var(--border-subtle)]"
-              >
-                <span
-                  id="player-switch-pill"
-                  class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-gradient-to-r from-purple-700 to-purple-600 shadow-sm transition-transform duration-300"
-                  style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);"
-                ></span>
-                <button
-                  id="tab-custom"
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  class="relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white transition-colors cursor-pointer"
-                >
-                  Custom Synth
-                </button>
-                <button
-                  id="tab-spotify"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  class="relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-                >
-                  Spotify Embed
-                </button>
-              </div>
-            </div>
-
-            <!-- Panel 1: Custom Synth & Waveform -->
-            <div id="panel-custom" class="space-y-4 pt-1">
-              <div class="p-4 rounded-2xl bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] space-y-3">
-                <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-                  <span>Web Audio Synth Preview</span>
-                  <span id="synth-time" class="font-mono">0:00 / 0:32</span>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Spotify Liquid Glass Bubble -->
+            <div class="lg:col-span-7 liquid-bubble rounded-[32px] p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-purple-600 to-fuchsia-400"></span>
+                  <span data-i18n="bubble_badge" class="text-xs font-semibold tracking-wide text-purple-800 dark:text-purple-200">
+                    Liquid Glass Spotify Bubble
+                  </span>
                 </div>
-
-                <!-- Interactive Waveform Bars -->
-                <div id="waveform" class="h-14 flex items-center gap-1 cursor-pointer select-none" aria-label="Waveform Fortschritt"></div>
-
-                <div class="flex items-center justify-between pt-1">
-                  <button
-                    id="featured-toggle-btn"
-                    type="button"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white spring-btn cursor-pointer"
-                  >
-                    <span id="featured-btn-text">Preview starten</span>
-                  </button>
-                  <span class="text-xs text-[var(--text-secondary)]">Klick auf die Waveforms zum Scrubben</span>
-                </div>
+                <span class="text-[11px] font-mono text-[var(--text-secondary)]">@w1zard</span>
               </div>
-            </div>
 
-            <!-- Panel 2: Official Spotify Artist Embed -->
-            <div id="panel-spotify" class="hidden pt-1">
-              <div class="p-2 rounded-[20px] bg-purple-500/10 border border-purple-500/30 shadow-lg shadow-purple-700/10 transition-all">
+              <div class="rounded-[22px] overflow-hidden ring-1 ring-purple-400/25 shadow-lg shadow-purple-950/15">
                 <iframe
                   id="spotify-artist-embed"
                   data-testid="embed-iframe"
@@ -335,11 +304,32 @@
                   allowfullscreen=""
                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                   loading="lazy"
-                  title="w1zard auf Spotify"
+                  title="w1zard Spotify Artist Player"
                 ></iframe>
               </div>
             </div>
 
+            <!-- Live Song Visualizer Beside Spotify Player -->
+            <div class="lg:col-span-5 liquid-bubble rounded-[32px] p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between px-1">
+                <div>
+                  <p id="viz-track-title" class="text-sm font-semibold tracking-tight">mind control</p>
+                  <p id="viz-track-meta" data-i18n="viz_sub" class="text-[11px] text-[var(--text-secondary)]">Live Frequency Visualizer · 144 BPM</p>
+                </div>
+                <button
+                  id="viz-cycle-btn"
+                  type="button"
+                  data-i18n="viz_switch_track"
+                  class="px-3 py-1 rounded-full text-[11px] font-semibold bg-purple-600/15 hover:bg-purple-600/25 text-purple-700 dark:text-purple-300 border border-purple-500/25 spring-btn cursor-pointer"
+                >
+                  Next Track
+                </button>
+              </div>
+
+              <div class="relative h-36 sm:h-40 w-full rounded-[22px] bg-[#0B0713]/90 border border-purple-400/25 overflow-hidden">
+                <canvas id="song-visualizer" class="w-full h-full block"></canvas>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -349,10 +339,10 @@
     <section id="beats" class="space-y-6 reveal">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">Selected Productions</p>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mt-1">Beat &amp; Track Bento</h2>
+          <p data-i18n="cat_kicker" class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">Selected Productions</p>
+          <h2 data-i18n="cat_title" class="text-3xl sm:text-4xl font-semibold tracking-tight mt-1">Production Catalog</h2>
         </div>
-        <p class="text-sm text-[var(--text-secondary)]">Wähle einen Track zum Vorhören im Dynamic Island.</p>
+        <p data-i18n="cat_sub" class="text-sm text-[var(--text-secondary)]">Click any release to focus its visualizer wave.</p>
       </div>
 
       <div id="track-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
@@ -361,8 +351,8 @@
     <!-- Producer Craft Pillars (100% Music Producer & Beatmaker) -->
     <section id="craft" class="space-y-6 reveal">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">Production Identity</p>
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mt-1">Gebaut für Artists &amp; Vocals</h2>
+        <p data-i18n="craft_kicker" class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">Production Identity</p>
+        <h2 data-i18n="craft_title" class="text-3xl sm:text-4xl font-semibold tracking-tight mt-1">Built for Artists &amp; Vocals</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -370,9 +360,9 @@
           <div class="spotlight-layer absolute inset-0"></div>
           <div class="relative z-10 space-y-3">
             <div class="w-10 h-10 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center font-semibold">01</div>
-            <h3 class="text-xl font-semibold">Melodic Atmospheres</h3>
-            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-              Dichte Synth-Layers, Plucks und harmonische Spannungsbögen, die Raum für Hook und Delivery lassen, ohne die Vocals zuzustellen.
+            <h3 data-i18n="p1_title" class="text-xl font-semibold">Melodic Atmospheres</h3>
+            <p data-i18n="p1_desc" class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Rich synth layers, plucks, and harmonic tension that leave plenty of pocket for hooks and vocal delivery.
             </p>
           </div>
         </div>
@@ -381,9 +371,9 @@
           <div class="spotlight-layer absolute inset-0"></div>
           <div class="relative z-10 space-y-3">
             <div class="w-10 h-10 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center font-semibold">02</div>
-            <h3 class="text-xl font-semibold">Crisp Drum Bounce</h3>
-            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-              Druckvolle Kicks, präzise Hi-Hat-Pocket und griffige Snares — abgestimmt auf modernen Bounce und klare Rhythmus-Dynamik.
+            <h3 data-i18n="p2_title" class="text-xl font-semibold">Crisp Drum Bounce</h3>
+            <p data-i18n="p2_desc" class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Punchy kicks, tight hi-hat pocket grooves, and sharp percussion crafted for modern momentum.
             </p>
           </div>
         </div>
@@ -392,9 +382,9 @@
           <div class="spotlight-layer absolute inset-0"></div>
           <div class="relative z-10 space-y-3">
             <div class="w-10 h-10 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center font-semibold">03</div>
-            <h3 class="text-xl font-semibold">Custom Beats &amp; Collabs</h3>
-            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-              Maßgeschneiderte Instrumentals, exklusive Leases und Co-Produktionen — direkt abgestimmt auf deinen Sound und Release-Plan.
+            <h3 data-i18n="p3_title" class="text-xl font-semibold">Custom Beats &amp; Collabs</h3>
+            <p data-i18n="p3_desc" class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Tailored instrumentals, exclusive rights, and co-productions built directly around your sound and release goals.
             </p>
           </div>
         </div>
@@ -407,30 +397,30 @@
         <div class="spotlight-layer absolute inset-0"></div>
         <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5 space-y-3">
-            <p class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">Direct Inquiry</p>
-            <h2 class="text-3xl font-semibold tracking-tight">Beats, Collabs &amp; Placements</h2>
-            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-              Du suchst einen Beat für dein nächstes Projekt, willst eine Collab starten oder anfragen? Schreib kurz, was du brauchst.
+            <p data-i18n="form_kicker" class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">Direct Inquiry</p>
+            <h2 data-i18n="form_title" class="text-3xl font-semibold tracking-tight">Beats, Collabs &amp; Placements</h2>
+            <p data-i18n="form_desc" class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Looking for custom beats, a collaboration, or a production placement? Share your project details below.
             </p>
           </div>
 
           <form id="inquiry-form" class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--text-secondary)]">Artist / Name</label>
-              <input type="text" required placeholder="Dein Name oder Artist-Name" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] focus:outline-none focus:border-purple-500 transition-colors" />
+              <label data-i18n="lbl_name" class="block text-xs font-medium mb-1.5 text-[var(--text-secondary)]">Artist / Name</label>
+              <input id="input-name" type="text" required placeholder="Your name or artist alias" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] focus:outline-none focus:border-purple-500 transition-colors" />
             </div>
             <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--text-secondary)]">E-Mail</label>
-              <input type="email" required placeholder="artist@domain.de" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] focus:outline-none focus:border-purple-500 transition-colors" />
+              <label data-i18n="lbl_email" class="block text-xs font-medium mb-1.5 text-[var(--text-secondary)]">Email</label>
+              <input id="input-email" type="email" required placeholder="artist@domain.com" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] focus:outline-none focus:border-purple-500 transition-colors" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-medium mb-1.5 text-[var(--text-secondary)]">Projekt / Vibe / BPM</label>
-              <textarea rows="3" required placeholder="Beschreib kurz den gewünschten Vibe, Referenz-Tracks oder dein Projekt..." class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] focus:outline-none focus:border-purple-500 transition-colors resize-none"></textarea>
+              <label data-i18n="lbl_msg" class="block text-xs font-medium mb-1.5 text-[var(--text-secondary)]">Project / Vibe / BPM</label>
+              <textarea id="input-msg" rows="3" required placeholder="Describe the vibe, references, or project timeline..." class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] focus:outline-none focus:border-purple-500 transition-colors resize-none"></textarea>
             </div>
             <div class="sm:col-span-2 flex items-center justify-between gap-4">
               <span id="form-feedback" class="text-xs font-medium text-purple-600 dark:text-purple-400"></span>
-              <button type="submit" class="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-purple-700 to-purple-600 shadow-md shadow-purple-700/20 spring-btn cursor-pointer">
-                Anfrage senden
+              <button data-i18n="btn_send" type="submit" class="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-purple-700 to-purple-600 shadow-md shadow-purple-700/20 spring-btn cursor-pointer">
+                Send Inquiry
               </button>
             </div>
           </form>
@@ -444,51 +434,153 @@
   <div id="bio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-md">
     <div class="bento-card max-w-lg w-full rounded-[28px] p-6 sm:p-8 space-y-4 relative">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">About w1zard</span>
-        <button id="close-bio-btn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-sm spring-btn cursor-pointer" aria-label="Schließen">✕</button>
+        <span data-i18n="modal_kicker" class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">About w1zard</span>
+        <button id="close-bio-btn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-sm spring-btn cursor-pointer" aria-label="Close">✕</button>
       </div>
-      <h3 class="text-2xl font-semibold">Independent Music Producer</h3>
-      <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-        <strong>w1zard</strong> steht für klare Sound-Identität, atmosphärische Synth-Work und tighte Drum-Arrangements — rein auf Beatmaking und Musikproduktion fokussiert.
+      <h3 data-i18n="modal_title" class="text-2xl font-semibold">Independent Music Producer</h3>
+      <p data-i18n="modal_body" class="text-sm text-[var(--text-secondary)] leading-relaxed">
+        w1zard focuses strictly on music production and beatmaking — crafting clean, atmospheric arrangements and energetic rhythm foundations for artists.
       </p>
       <div class="pt-2 flex justify-end">
-        <button id="close-bio-ok" type="button" class="px-5 py-2 rounded-full text-xs font-semibold bg-purple-600 text-white spring-btn cursor-pointer">Verstanden</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Dynamic Island Player -->
-  <div class="fixed bottom-5 inset-x-0 z-40 flex justify-center px-4 pointer-events-none">
-    <div
-      id="dynamic-island"
-      class="dynamic-island pointer-events-auto liquid-glass rounded-full px-4 py-2.5 flex items-center justify-between gap-3 w-[320px] sm:w-[360px] shadow-2xl shadow-purple-950/20"
-    >
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-700 via-purple-500 to-fuchsia-400 flex items-center justify-center text-white text-xs font-bold shrink-0">
-          w1
-        </div>
-        <div class="min-w-0">
-          <p id="island-title" class="text-xs sm:text-sm font-semibold truncate">mind control</p>
-          <p id="island-meta" class="text-[11px] text-[var(--text-secondary)] truncate">144 BPM · F Minor · Synth Preview</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="prev-track-btn" type="button" aria-label="Vorheriger Track" class="w-8 h-8 rounded-full hover:bg-purple-500/15 flex items-center justify-center spring-btn cursor-pointer">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-        </button>
-        <button id="island-play-btn" type="button" aria-label="Play / Pause" class="w-9 h-9 rounded-full bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center spring-btn cursor-pointer">
-          <svg id="island-play-icon" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-        </button>
-        <button id="next-track-btn" type="button" aria-label="Nächster Track" class="w-8 h-8 rounded-full hover:bg-purple-500/15 flex items-center justify-center spring-btn cursor-pointer">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-        </button>
+        <button id="close-bio-ok" type="button" data-i18n="modal_close" class="px-5 py-2 rounded-full text-xs font-semibold bg-purple-600 text-white spring-btn cursor-pointer">Got it</button>
       </div>
     </div>
   </div>
 
   <script>
-    // 1. Theme Switch (System + localStorage + Spotify Embed Theme Sync)
+    // 1. Translations (Default EN, Toggle to DE)
+    const i18n = {
+      en: {
+        nav_featured: 'Spotify & Viz',
+        nav_catalog: 'Catalog',
+        nav_sound: 'Sound',
+        nav_bookings: 'Bookings',
+        bio_btn: 'Producer Bio',
+        cta_work: 'Work with w1zard',
+        hero_badge: 'Independent Music Producer & Beatmaker',
+        hero_title_1: 'Sound designed with',
+        hero_title_2: 'precision.',
+        hero_sub: 'w1zard crafts atmospheric melodies, tight drums, and modern club & trap productions — clean, focused, and built for artists with a distinct vision.',
+        hero_cta_primary: 'Listen on Spotify',
+        hero_cta_secondary: 'Explore Catalog',
+        feat_kicker: 'Official Spotify Stream & Live Motion',
+        feat_title: 'w1zard on Spotify',
+        viz_boost: 'Boost Visualizer',
+        viz_normal: 'Normal Wave',
+        bubble_badge: 'Liquid Glass Spotify Bubble',
+        viz_sub: 'Live Frequency Visualizer',
+        viz_switch_track: 'Next Track',
+        cat_kicker: 'Selected Productions',
+        cat_title: 'Production Catalog',
+        cat_sub: 'Click any release to focus its visualizer wave.',
+        craft_kicker: 'Production Identity',
+        craft_title: 'Built for Artists & Vocals',
+        p1_title: 'Melodic Atmospheres',
+        p1_desc: 'Rich synth layers, plucks, and harmonic tension that leave plenty of pocket for hooks and vocal delivery.',
+        p2_title: 'Crisp Drum Bounce',
+        p2_desc: 'Punchy kicks, tight hi-hat pocket grooves, and sharp percussion crafted for modern momentum.',
+        p3_title: 'Custom Beats & Collabs',
+        p3_desc: 'Tailored instrumentals, exclusive rights, and co-productions built directly around your sound and release goals.',
+        form_kicker: 'Direct Inquiry',
+        form_title: 'Beats, Collabs & Placements',
+        form_desc: 'Looking for custom beats, a collaboration, or a production placement? Share your project details below.',
+        lbl_name: 'Artist / Name',
+        lbl_email: 'Email',
+        lbl_msg: 'Project / Vibe / BPM',
+        ph_name: 'Your name or artist alias',
+        ph_email: 'artist@domain.com',
+        ph_msg: 'Describe the vibe, references, or project timeline...',
+        btn_send: 'Send Inquiry',
+        form_sent: 'Inquiry received — w1zard will get back to you soon.',
+        modal_kicker: 'About w1zard',
+        modal_title: 'Independent Music Producer',
+        modal_body: 'w1zard focuses strictly on music production and beatmaking — crafting clean, atmospheric arrangements and energetic rhythm foundations for artists.',
+        modal_close: 'Got it',
+        focus_btn: 'Focus Viz',
+        focused_btn: 'Active Viz'
+      },
+      de: {
+        nav_featured: 'Spotify & Viz',
+        nav_catalog: 'Katalog',
+        nav_sound: 'Sound',
+        nav_bookings: 'Anfragen',
+        bio_btn: 'Producer Bio',
+        cta_work: 'Work with w1zard',
+        hero_badge: 'Independent Music Producer & Beatmaker',
+        hero_title_1: 'Sound designed with',
+        hero_title_2: 'precision.',
+        hero_sub: 'w1zard produziert atmosphärische Melodien, tighte Drums sowie moderne Club- & Trap-Instrumentals — clean, fokussiert und gebaut für Artists.',
+        hero_cta_primary: 'Auf Spotify hören',
+        hero_cta_secondary: 'Katalog ansehen',
+        feat_kicker: 'Offizieller Spotify Stream & Live Motion',
+        feat_title: 'w1zard auf Spotify',
+        viz_boost: 'Visualizer Boost',
+        viz_normal: 'Normale Welle',
+        bubble_badge: 'Liquid Glass Spotify Bubble',
+        viz_sub: 'Live Frequenz-Visualizer',
+        viz_switch_track: 'Nächster Track',
+        cat_kicker: 'Ausgewählte Produktionen',
+        cat_title: 'Production Katalog',
+        cat_sub: 'Klicke auf einen Track, um die Visualizer-Welle anzupassen.',
+        craft_kicker: 'Production Identity',
+        craft_title: 'Gebaut für Artists & Vocals',
+        p1_title: 'Melodic Atmospheres',
+        p1_desc: 'Dichte Synth-Layers, Plucks und harmonische Spannung, die genug Raum für Hooks und Vocals lassen.',
+        p2_title: 'Crisp Drum Bounce',
+        p2_desc: 'Druckvolle Kicks, präziser Hi-Hat-Pocket und griffige Drums für modernen Drive.',
+        p3_title: 'Custom Beats & Collabs',
+        p3_desc: 'Maßgeschneiderte Instrumentals, Exklusiv-Rechte und Co-Produktionen passend zu deinem Sound.',
+        form_kicker: 'Direkte Anfrage',
+        form_title: 'Beats, Collabs & Placements',
+        form_desc: 'Du suchst Beats, eine Collab oder ein Placement? Schreib kurz deine Projekt-Idee.',
+        lbl_name: 'Artist / Name',
+        lbl_email: 'E-Mail',
+        lbl_msg: 'Projekt / Vibe / BPM',
+        ph_name: 'Dein Name oder Artist-Name',
+        ph_email: 'artist@domain.de',
+        ph_msg: 'Beschreib den gewünschten Vibe, Referenzen oder dein Projekt...',
+        btn_send: 'Anfrage senden',
+        form_sent: 'Anfrage erfasst — w1zard meldet sich zeitnah.',
+        modal_kicker: 'Über w1zard',
+        modal_title: 'Independent Music Producer',
+        modal_body: 'w1zard konzentriert sich rein auf Musikproduktion und Beatmaking — mit klaren Arrangements und energievollen Rhythmen für Artists.',
+        modal_close: 'Verstanden',
+        focus_btn: 'Viz Fokus',
+        focused_btn: 'Aktiv im Viz'
+      }
+    };
+
+    let currentLang = localStorage.getItem('w1zard_lang') || 'en';
+    const langToggle = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-label');
+    let isBoosted = false;
+
+    function applyLanguage(lang) {
+      currentLang = i18n[lang] ? lang : 'en';
+      localStorage.setItem('w1zard_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      langLabel.textContent = currentLang === 'en' ? 'DE' : 'EN';
+
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.getElementById('input-name').placeholder = dict.ph_name;
+      document.getElementById('input-email').placeholder = dict.ph_email;
+      document.getElementById('input-msg').placeholder = dict.ph_msg;
+      document.getElementById('viz-mode-label').textContent = isBoosted ? dict.viz_normal : dict.viz_boost;
+
+      updateVizHeader();
+      renderTracks();
+    }
+
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'de' : 'en');
+    });
+
+    // 2. Theme Switch + Spotify Embed Theme Sync
     const htmlEl = document.documentElement;
     const themeToggle = document.getElementById('theme-toggle');
     const spotifyIframe = document.getElementById('spotify-artist-embed');
@@ -517,54 +609,34 @@
       applyTheme(!htmlEl.classList.contains('dark'));
     });
 
-    // 2. Player Switch (Custom Synth vs. Spotify Embed)
-    const tabCustom = document.getElementById('tab-custom');
-    const tabSpotify = document.getElementById('tab-spotify');
-    const panelCustom = document.getElementById('panel-custom');
-    const panelSpotify = document.getElementById('panel-spotify');
-    const switchPill = document.getElementById('player-switch-pill');
-
-    function setPlayerMode(mode) {
-      const isSpotify = mode === 'spotify';
-      if (isSpotify) {
-        stopAudio();
-      }
-      switchPill.style.transform = isSpotify ? 'translateX(100%)' : 'translateX(0%)';
-      tabCustom.setAttribute('aria-selected', String(!isSpotify));
-      tabSpotify.setAttribute('aria-selected', String(isSpotify));
-      tabCustom.classList.toggle('text-white', !isSpotify);
-      tabCustom.classList.toggle('text-[var(--text-secondary)]', isSpotify);
-      tabSpotify.classList.toggle('text-white', isSpotify);
-      tabSpotify.classList.toggle('text-[var(--text-secondary)]', !isSpotify);
-
-      panelCustom.classList.toggle('hidden', isSpotify);
-      panelSpotify.classList.toggle('hidden', !isSpotify);
-    }
-
-    tabCustom.addEventListener('click', () => setPlayerMode('custom'));
-    tabSpotify.addEventListener('click', () => setPlayerMode('spotify'));
-
-    // 3. Tracks & Web Audio Synth Engine
+    // 3. Tracks & Live Song Visualizer
     const tracks = [
-      { title: 'mind control', bpm: 144, key: 'F Minor', tag: 'Dark Melodic', rootFreq: 87.31, span: 'lg:col-span-2', gradient: 'from-purple-700 via-fuchsia-600 to-indigo-700' },
-      { title: 'midnight glass', bpm: 138, key: 'A Minor', tag: 'Atmospheric Trap', rootFreq: 110.00, span: 'lg:col-span-1', gradient: 'from-violet-700 via-purple-600 to-purple-900' },
-      { title: 'violet drift', bpm: 128, key: 'C# Minor', tag: 'Bounce & Synth', rootFreq: 69.30, span: 'lg:col-span-1', gradient: 'from-fuchsia-700 via-purple-700 to-slate-900' },
-      { title: 'afterhours pulse', bpm: 150, key: 'G Minor', tag: 'High Energy', rootFreq: 98.00, span: 'lg:col-span-2', gradient: 'from-purple-800 via-violet-600 to-fuchsia-600' }
+      { title: 'mind control', bpm: 144, key: 'F Minor', tag: 'Dark Melodic', energy: 1.0, span: 'lg:col-span-2', gradient: 'from-purple-700 via-fuchsia-600 to-indigo-700' },
+      { title: 'midnight glass', bpm: 138, key: 'A Minor', tag: 'Atmospheric Trap', energy: 0.78, span: 'lg:col-span-1', gradient: 'from-violet-700 via-purple-600 to-purple-900' },
+      { title: 'violet drift', bpm: 128, key: 'C# Minor', tag: 'Bounce & Synth', energy: 0.88, span: 'lg:col-span-1', gradient: 'from-fuchsia-700 via-purple-700 to-slate-900' },
+      { title: 'afterhours pulse', bpm: 150, key: 'G Minor', tag: 'High Energy', energy: 1.15, span: 'lg:col-span-2', gradient: 'from-purple-800 via-violet-600 to-fuchsia-600' }
     ];
 
+    let activeTrackIdx = 0;
     const trackGrid = document.getElementById('track-grid');
-    let currentTrackIndex = 0;
-    let isPlaying = false;
-    let elapsedSec = 0;
-    const maxSec = 32;
-    let audioCtx = null;
-    let stepTimer = null;
-    let clockTimer = null;
-    let stepIndex = 0;
+
+    function updateVizHeader() {
+      const t = tracks[activeTrackIdx];
+      const dict = i18n[currentLang];
+      document.getElementById('viz-track-title').textContent = t.title;
+      document.getElementById('viz-track-meta').textContent = `${dict.viz_sub} · ${t.bpm} BPM · ${t.key}`;
+    }
+
+    window.focusTrackViz = function(idx) {
+      activeTrackIdx = idx;
+      updateVizHeader();
+      renderTracks();
+    };
 
     function renderTracks() {
+      const dict = i18n[currentLang];
       trackGrid.innerHTML = tracks.map((t, idx) => {
-        const active = idx === currentTrackIndex && isPlaying;
+        const active = idx === activeTrackIdx;
         return `
           <article class="bento-card relative rounded-[28px] p-6 overflow-hidden ${t.span} flex flex-col justify-between gap-6">
             <div class="spotlight-layer absolute inset-0"></div>
@@ -583,10 +655,10 @@
               </div>
               <button
                 type="button"
-                onclick="selectAndToggle(${idx})"
+                onclick="focusTrackViz(${idx})"
                 class="px-4 py-2 rounded-full text-xs font-semibold ${active ? 'bg-purple-600 text-white' : 'bg-purple-500/10 text-purple-700 dark:text-purple-300 hover:bg-purple-500/20'} spring-btn cursor-pointer"
               >
-                ${active ? 'Playing' : 'Play Beat'}
+                ${active ? dict.focused_btn : dict.focus_btn}
               </button>
             </div>
           </article>
@@ -595,200 +667,71 @@
       bindCardInteractions();
     }
 
-    // Waveform generation
-    const waveformEl = document.getElementById('waveform');
-    const barCount = 44;
-    const heights = Array.from({ length: barCount }, (_, i) => {
-      const wave = Math.sin(i * 0.42) * 0.35 + Math.cos(i * 0.19) * 0.35 + 0.3;
-      return Math.max(22, Math.min(96, Math.round(wave * 95)));
-    });
-
-    waveformEl.innerHTML = heights.map((h, i) => `
-      <span data-bar="${i}" class="flex-1 rounded-full bg-purple-500/25 dark:bg-purple-400/20 transition-all duration-150" style="height:${h}%"></span>
-    `).join('');
-
-    waveformEl.addEventListener('click', (e) => {
-      const rect = waveformEl.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      elapsedSec = Math.round(ratio * maxSec);
-      updateTimeUI();
-    });
-
-    function formatTime(sec) {
-      const s = Math.floor(sec % 60).toString().padStart(2, '0');
-      const m = Math.floor(sec / 60);
-      return `${m}:${s}`;
-    }
-
-    function updateTimeUI() {
-      document.getElementById('synth-time').textContent = `${formatTime(elapsedSec)} / ${formatTime(maxSec)}`;
-      const progress = elapsedSec / maxSec;
-      const activeBars = Math.floor(progress * barCount);
-      waveformEl.querySelectorAll('span').forEach((bar, i) => {
-        if (i <= activeBars) {
-          bar.classList.remove('bg-purple-500/25', 'dark:bg-purple-400/20');
-          bar.classList.add('bg-gradient-to-t', 'from-purple-700', 'to-fuchsia-400');
-        } else {
-          bar.classList.add('bg-purple-500/25', 'dark:bg-purple-400/20');
-          bar.classList.remove('bg-gradient-to-t', 'from-purple-700', 'to-fuchsia-400');
-        }
-      });
-    }
-
-    function triggerSynthStep() {
-      if (!audioCtx || !isPlaying) return;
-      const track = tracks[currentTrackIndex];
-      const now = audioCtx.currentTime;
-      const intervals = [1, 1.189, 1.498, 1.335];
-      const freq = track.rootFreq * intervals[stepIndex % intervals.length] * (stepIndex % 8 === 0 ? 1 : 2);
-
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = stepIndex % 4 === 0 ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.26);
-      stepIndex++;
-    }
-
-    function syncPlayButtons() {
-      const t = tracks[currentTrackIndex];
-      document.getElementById('island-title').textContent = t.title;
-      document.getElementById('island-meta').textContent = `${t.bpm} BPM · ${t.key} · ${isPlaying ? 'Playing' : 'Ready'}`;
-      document.getElementById('hero-play-label').textContent = isPlaying && currentTrackIndex === 0 ? 'Pause "mind control"' : 'Play "mind control"';
-      document.getElementById('featured-btn-text').textContent = isPlaying ? 'Pause Preview' : 'Preview starten';
-
-      const island = document.getElementById('dynamic-island');
-      island.classList.toggle('sm:w-[410px]', isPlaying);
-      island.classList.toggle('sm:w-[360px]', !isPlaying);
-
-      const pauseSvg = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
-      const playSvg = '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
-      document.getElementById('island-play-icon').innerHTML = isPlaying ? pauseSvg : playSvg;
-      document.getElementById('hero-play-icon').innerHTML = (isPlaying && currentTrackIndex === 0) ? pauseSvg : playSvg;
-
+    document.getElementById('viz-cycle-btn').addEventListener('click', () => {
+      activeTrackIdx = (activeTrackIdx + 1) % tracks.length;
+      updateVizHeader();
       renderTracks();
-    }
-
-    function startAudio() {
-      setPlayerMode('custom');
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      isPlaying = true;
-      clearInterval(stepTimer);
-      clearInterval(clockTimer);
-
-      const stepMs = Math.round((60 / tracks[currentTrackIndex].bpm / 2) * 1000);
-      triggerSynthStep();
-      stepTimer = setInterval(triggerSynthStep, stepMs);
-      clockTimer = setInterval(() => {
-        elapsedSec = (elapsedSec + 1) % (maxSec + 1);
-        updateTimeUI();
-      }, 1000);
-
-      syncPlayButtons();
-    }
-
-    function stopAudio() {
-      isPlaying = false;
-      clearInterval(stepTimer);
-      clearInterval(clockTimer);
-      syncPlayButtons();
-    }
-
-    function toggleAudio() {
-      if (isPlaying) stopAudio();
-      else startAudio();
-    }
-
-    window.selectAndToggle = function(idx) {
-      if (currentTrackIndex === idx && isPlaying) {
-        stopAudio();
-      } else {
-        currentTrackIndex = idx;
-        elapsedSec = 0;
-        updateTimeUI();
-        startAudio();
-      }
-    };
-
-    document.getElementById('hero-play-btn').addEventListener('click', () => {
-      if (currentTrackIndex !== 0) {
-        currentTrackIndex = 0;
-        elapsedSec = 0;
-        updateTimeUI();
-        startAudio();
-      } else {
-        toggleAudio();
-      }
     });
 
-    document.getElementById('featured-toggle-btn').addEventListener('click', toggleAudio);
-    document.getElementById('island-play-btn').addEventListener('click', toggleAudio);
-    document.getElementById('prev-track-btn').addEventListener('click', () => {
-      currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
-      elapsedSec = 0;
-      updateTimeUI();
-      if (isPlaying) startAudio();
-      else syncPlayButtons();
-    });
-    document.getElementById('next-track-btn').addEventListener('click', () => {
-      currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
-      elapsedSec = 0;
-      updateTimeUI();
-      if (isPlaying) startAudio();
-      else syncPlayButtons();
+    document.getElementById('viz-pulse-btn').addEventListener('click', () => {
+      isBoosted = !isBoosted;
+      document.getElementById('viz-mode-label').textContent = isBoosted ? i18n[currentLang].viz_normal : i18n[currentLang].viz_boost;
     });
 
-    // 4. Interactive Purple Portal Canvas
-    const canvas = document.getElementById('portal-canvas');
-    const ctx = canvas.getContext('2d');
-    let angle = 0;
+    // Canvas Visualizer beside Spotify Embed
+    const vizCanvas = document.getElementById('song-visualizer');
+    const vizCtx = vizCanvas.getContext('2d');
+    let phase = 0;
 
-    function drawPortal() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
+    function resizeVizCanvas() {
+      const rect = vizCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      vizCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      vizCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      vizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeVizCanvas();
+    window.addEventListener('resize', resizeVizCanvas);
 
-      const grad = ctx.createRadialGradient(cx, cy, 12, cx, cy, 145);
-      grad.addColorStop(0, isPlaying ? 'rgba(216, 180, 254, 0.55)' : 'rgba(168, 85, 247, 0.35)');
-      grad.addColorStop(0.55, 'rgba(126, 34, 206, 0.18)');
-      grad.addColorStop(1, 'rgba(11, 7, 19, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    function renderVisualizer() {
+      const w = vizCanvas.clientWidth;
+      const h = vizCanvas.clientHeight;
+      vizCtx.clearRect(0, 0, w, h);
 
-      for (let i = 0; i < 6; i++) {
-        const radius = 26 + i * 20 + (isPlaying ? Math.sin(angle * 2 + i) * 4 : 0);
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(angle * (i % 2 === 0 ? 1 : -0.75) + i * 0.4);
-        ctx.strokeStyle = i % 2 === 0 ? 'rgba(192, 132, 252, 0.72)' : 'rgba(232, 121, 249, 0.45)';
-        ctx.lineWidth = isPlaying ? 2.2 : 1.5;
-        ctx.setLineDash([18 + i * 6, 10 + i * 3]);
-        ctx.beginPath();
-        ctx.arc(0, 0, radius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
+      const track = tracks[activeTrackIdx];
+      const ampScale = (isBoosted ? 1.35 : 0.9) * track.energy;
+      const barCount = 34;
+      const gap = 4;
+      const barWidth = Math.max(3, (w - gap * (barCount - 1) - 24) / barCount);
+      const startX = 12;
+
+      for (let i = 0; i < barCount; i++) {
+        const norm = i / barCount;
+        const waveA = Math.sin(phase * 2.4 + i * 0.42) * 0.5 + 0.5;
+        const waveB = Math.cos(phase * 1.5 - i * 0.25) * 0.5 + 0.5;
+        const env = Math.sin(norm * Math.PI);
+        const barH = Math.max(8, Math.min(h - 20, (waveA * 0.65 + waveB * 0.35) * (h * 0.68) * ampScale * (0.45 + 0.65 * env)));
+
+        const x = startX + i * (barWidth + gap);
+        const y = (h - barH) / 2;
+
+        const grad = vizCtx.createLinearGradient(0, y, 0, y + barH);
+        grad.addColorStop(0, '#E879F9');
+        grad.addColorStop(0.55, '#A855F7');
+        grad.addColorStop(1, '#6D28D9');
+
+        vizCtx.fillStyle = grad;
+        vizCtx.beginPath();
+        vizCtx.roundRect(x, y, barWidth, barH, barWidth / 2);
+        vizCtx.fill();
       }
 
-      angle += isPlaying ? 0.025 : 0.008;
-      requestAnimationFrame(drawPortal);
+      phase += (track.bpm / 140) * 0.045 * (isBoosted ? 1.4 : 1);
+      requestAnimationFrame(renderVisualizer);
     }
-    drawPortal();
+    renderVisualizer();
 
-    // 5. Spotlight & Subtle 3D Tilt on Bento Cards
+    // 4. Spotlight & Subtle 3D Tilt on Cards
     function bindCardInteractions() {
       document.querySelectorAll('.bento-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
@@ -798,8 +741,8 @@
           card.style.setProperty('--mx', `${x}px`);
           card.style.setProperty('--my', `${y}px`);
 
-          const rx = ((y / rect.height) - 0.5) * -4;
-          const ry = ((x / rect.width) - 0.5) * 4;
+          const rx = ((y / rect.height) - 0.5) * -3.5;
+          const ry = ((x / rect.width) - 0.5) * 3.5;
           card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
         });
 
@@ -809,7 +752,7 @@
       });
     }
 
-    // 6. Scroll Reveal
+    // 5. Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -821,7 +764,7 @@
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // 7. Producer Bio Modal & Form
+    // 6. Bio Modal & Form
     const bioModal = document.getElementById('bio-modal');
     document.getElementById('open-bio-btn').addEventListener('click', () => {
       bioModal.classList.remove('hidden');
@@ -836,12 +779,11 @@
 
     document.getElementById('inquiry-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('form-feedback').textContent = 'Anfrage erfasst — w1zard meldet sich zeitnah.';
+      document.getElementById('form-feedback').textContent = i18n[currentLang].form_sent;
       e.target.reset();
     });
 
-    updateTimeUI();
-    renderTracks();
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
