@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>w1zard — Music Producer & Beatmaker</title>
+  <title>w1zard — Music Producer &amp; Beatmaker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -27,7 +27,7 @@
       --text-secondary: #6E6E73;
       --border-subtle: rgba(17, 17, 27, 0.08);
       --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-bubble-bg: rgba(255, 255, 255, 0.62);
+      --glass-bubble-bg: rgba(255, 255, 255, 0.64);
       --glass-border: rgba(126, 34, 206, 0.16);
       --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
       --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -41,7 +41,7 @@
       --text-secondary: #A1A1A6;
       --border-subtle: rgba(255, 255, 255, 0.10);
       --glass-bg: rgba(28, 28, 30, 0.72);
-      --glass-bubble-bg: rgba(34, 24, 52, 0.56);
+      --glass-bubble-bg: rgba(34, 24, 52, 0.58);
       --glass-border: rgba(168, 85, 247, 0.28);
     }
 
@@ -62,13 +62,13 @@
 
     .liquid-bubble {
       position: relative;
-      background: linear-gradient(145deg, rgba(168, 85, 247, 0.16), var(--glass-bubble-bg) 45%, rgba(192, 132, 252, 0.12));
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.18), var(--glass-bubble-bg) 48%, rgba(192, 132, 252, 0.12));
       backdrop-filter: saturate(200%) blur(28px);
       -webkit-backdrop-filter: saturate(200%) blur(28px);
-      border: 1px solid rgba(168, 85, 247, 0.34);
+      border: 1px solid rgba(168, 85, 247, 0.35);
       box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.45),
-        inset 0 -10px 24px rgba(126, 34, 206, 0.12),
+        inset 0 -10px 24px rgba(126, 34, 206, 0.14),
         0 20px 44px -16px rgba(126, 34, 206, 0.28);
       transition: transform 0.45s var(--spring-ease), box-shadow 0.45s var(--smooth-ease), border-color 0.35s ease, background 0.45s var(--smooth-ease);
     }
@@ -78,7 +78,7 @@
       border-color: rgba(192, 132, 252, 0.55);
       box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.6),
-        inset 0 -12px 28px rgba(147, 51, 234, 0.18),
+        inset 0 -12px 28px rgba(147, 51, 234, 0.2),
         0 26px 56px -16px rgba(147, 51, 234, 0.36);
     }
 
@@ -144,16 +144,14 @@
   <!-- Floating Liquid-Glass Top Navigation -->
   <header class="sticky top-4 z-40 px-4">
     <nav class="max-w-5xl mx-auto liquid-glass rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 shadow-lg shadow-purple-950/5">
-      <a href="#" class="flex items-center gap-2.5 group shrink-0">
-        <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-700 via-purple-600 to-fuchsia-400 flex items-center justify-center text-white font-semibold text-sm shadow-md shadow-purple-600/30 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-          w1
-        </span>
-        <span class="font-semibold tracking-tight text-base sm:text-lg">w1zard</span>
+      <!-- Brand Name Only (no badge) -->
+      <a href="#" class="font-semibold tracking-tight text-base sm:text-lg shrink-0">
+        w1zard
       </a>
 
+      <!-- Navigation Links: Spotify, Sound, Bookings -->
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--text-secondary)]">
-        <a href="#featured" data-i18n="nav_featured" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Spotify &amp; Viz</a>
-        <a href="#beats" data-i18n="nav_catalog" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Catalog</a>
+        <a href="#spotify-section" data-i18n="nav_spotify" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Spotify</a>
         <a href="#craft" data-i18n="nav_sound" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Sound</a>
         <a href="#contact" data-i18n="nav_bookings" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Bookings</a>
       </div>
@@ -236,7 +234,7 @@
 
       <div class="pt-2 flex flex-wrap items-center justify-center gap-3.5">
         <a
-          href="#featured"
+          href="#spotify-section"
           data-i18n="hero_cta_primary"
           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-purple-700 to-purple-600 shadow-lg shadow-purple-700/25 spring-btn"
         >
@@ -244,17 +242,17 @@
         </a>
 
         <a
-          href="#beats"
+          href="#contact"
           data-i18n="hero_cta_secondary"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-purple-500/40 spring-btn"
         >
-          Explore Catalog
+          Book a Beat
         </a>
       </div>
     </section>
 
-    <!-- Featured Spotify Liquid-Glass Bubble + Live Visualizer Side-by-Side -->
-    <section id="featured" class="reveal">
+    <!-- Spotify Liquid-Glass Bubble + Fixed Circular AnalyserNode Visualizer -->
+    <section id="spotify-section" class="reveal space-y-6">
       <div class="bento-card relative rounded-[34px] p-6 sm:p-9 overflow-hidden">
         <div class="spotlight-layer absolute inset-0"></div>
 
@@ -262,36 +260,27 @@
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <p data-i18n="feat_kicker" class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">
-                Official Spotify Stream &amp; Live Motion
+                Official Artist Stream
               </p>
               <h2 data-i18n="feat_title" class="text-3xl sm:text-4xl font-semibold tracking-tight mt-1">
                 w1zard on Spotify
               </h2>
             </div>
 
-            <button
-              id="viz-pulse-btn"
-              type="button"
-              class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-purple-500/12 hover:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/25 spring-btn cursor-pointer"
+            <a
+              href="https://open.spotify.com/artist/4XcNQijIbra0W8IN3Clky5?si=P-dRgJ4VTrqRs2n0MG7YWw"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="spotify_open_profile"
+              class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-purple-500/12 hover:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/25 spring-btn"
             >
-              <span class="w-2 h-2 rounded-full bg-fuchsia-500 animate-ping"></span>
-              <span id="viz-mode-label" data-i18n="viz_boost">Boost Visualizer</span>
-            </button>
+              Open Spotify Profile
+            </a>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <!-- Spotify Liquid Glass Bubble -->
-            <div class="lg:col-span-7 liquid-bubble rounded-[32px] p-4 sm:p-5 flex flex-col justify-between gap-4">
-              <div class="flex items-center justify-between px-1">
-                <div class="flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-purple-600 to-fuchsia-400"></span>
-                  <span data-i18n="bubble_badge" class="text-xs font-semibold tracking-wide text-purple-800 dark:text-purple-200">
-                    Liquid Glass Spotify Bubble
-                  </span>
-                </div>
-                <span class="text-[11px] font-mono text-[var(--text-secondary)]">@w1zard</span>
-              </div>
-
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Spotify Player inside Liquid Glass Bubble -->
+            <div class="lg:col-span-7 liquid-bubble rounded-[32px] p-4 sm:p-6">
               <div class="rounded-[22px] overflow-hidden ring-1 ring-purple-400/25 shadow-lg shadow-purple-950/15">
                 <iframe
                   id="spotify-artist-embed"
@@ -309,43 +298,47 @@
               </div>
             </div>
 
-            <!-- Live Song Visualizer Beside Spotify Player -->
-            <div class="lg:col-span-5 liquid-bubble rounded-[32px] p-4 sm:p-5 flex flex-col justify-between gap-3">
-              <div class="flex items-center justify-between px-1">
-                <div>
-                  <p id="viz-track-title" class="text-sm font-semibold tracking-tight">mind control</p>
-                  <p id="viz-track-meta" data-i18n="viz_sub" class="text-[11px] text-[var(--text-secondary)]">Live Frequency Visualizer · 144 BPM</p>
+            <!-- Fixed Circular Visualizer (AnalyserNode driven strictly by on-page audio) -->
+            <div class="lg:col-span-5 liquid-bubble rounded-[32px] p-5 flex items-center justify-center min-h-[228px]">
+              <div class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full flex items-center justify-center">
+                <canvas id="circular-visualizer" width="220" height="220" class="w-full h-full block"></canvas>
+                <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                  <span class="text-xs font-semibold tracking-wide text-purple-700 dark:text-purple-300">w1zard</span>
+                  <span id="analyser-status" data-i18n="viz_idle" class="text-[10px] text-[var(--text-secondary)] mt-0.5">No page audio</span>
                 </div>
-                <button
-                  id="viz-cycle-btn"
-                  type="button"
-                  data-i18n="viz_switch_track"
-                  class="px-3 py-1 rounded-full text-[11px] font-semibold bg-purple-600/15 hover:bg-purple-600/25 text-purple-700 dark:text-purple-300 border border-purple-500/25 spring-btn cursor-pointer"
-                >
-                  Next Track
-                </button>
-              </div>
-
-              <div class="relative h-36 sm:h-40 w-full rounded-[22px] bg-[#0B0713]/90 border border-purple-400/25 overflow-hidden">
-                <canvas id="song-visualizer" class="w-full h-full block"></canvas>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Bento Catalog Grid -->
-    <section id="beats" class="space-y-6 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <p data-i18n="cat_kicker" class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">Selected Productions</p>
-          <h2 data-i18n="cat_title" class="text-3xl sm:text-4xl font-semibold tracking-tight mt-1">Production Catalog</h2>
+      <!-- Dedicated Spotify Artist Profile Card -->
+      <div class="bento-card relative rounded-[32px] p-6 sm:p-8 overflow-hidden">
+        <div class="spotlight-layer absolute inset-0"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <p data-i18n="profile_kicker" class="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">
+              Spotify Artist Profile
+            </p>
+            <h3 data-i18n="profile_title" class="text-2xl font-semibold tracking-tight">
+              w1zard — Official Discography &amp; Releases
+            </h3>
+            <p data-i18n="profile_desc" class="text-sm text-[var(--text-secondary)]">
+              Stream releases and follow the official artist profile directly on Spotify.
+            </p>
+          </div>
+
+          <a
+            href="https://open.spotify.com/artist/4XcNQijIbra0W8IN3Clky5?si=P-dRgJ4VTrqRs2n0MG7YWw"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="profile_cta"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-purple-700 to-purple-600 shadow-md shadow-purple-700/25 spring-btn shrink-0"
+          >
+            Visit Spotify Artist
+          </a>
         </div>
-        <p data-i18n="cat_sub" class="text-sm text-[var(--text-secondary)]">Click any release to focus its visualizer wave.</p>
       </div>
-
-      <div id="track-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- Producer Craft Pillars (100% Music Producer & Beatmaker) -->
@@ -448,11 +441,10 @@
   </div>
 
   <script>
-    // 1. Translations (Default EN, Toggle to DE)
+    // 1. EN / DE Localization (Default EN)
     const i18n = {
       en: {
-        nav_featured: 'Spotify & Viz',
-        nav_catalog: 'Catalog',
+        nav_spotify: 'Spotify',
         nav_sound: 'Sound',
         nav_bookings: 'Bookings',
         bio_btn: 'Producer Bio',
@@ -462,17 +454,16 @@
         hero_title_2: 'precision.',
         hero_sub: 'w1zard crafts atmospheric melodies, tight drums, and modern club & trap productions — clean, focused, and built for artists with a distinct vision.',
         hero_cta_primary: 'Listen on Spotify',
-        hero_cta_secondary: 'Explore Catalog',
-        feat_kicker: 'Official Spotify Stream & Live Motion',
+        hero_cta_secondary: 'Book a Beat',
+        feat_kicker: 'Official Artist Stream',
         feat_title: 'w1zard on Spotify',
-        viz_boost: 'Boost Visualizer',
-        viz_normal: 'Normal Wave',
-        bubble_badge: 'Liquid Glass Spotify Bubble',
-        viz_sub: 'Live Frequency Visualizer',
-        viz_switch_track: 'Next Track',
-        cat_kicker: 'Selected Productions',
-        cat_title: 'Production Catalog',
-        cat_sub: 'Click any release to focus its visualizer wave.',
+        spotify_open_profile: 'Open Spotify Profile',
+        viz_idle: 'No page audio',
+        viz_live: 'Live page audio',
+        profile_kicker: 'Spotify Artist Profile',
+        profile_title: 'w1zard — Official Discography & Releases',
+        profile_desc: 'Stream releases and follow the official artist profile directly on Spotify.',
+        profile_cta: 'Visit Spotify Artist',
         craft_kicker: 'Production Identity',
         craft_title: 'Built for Artists & Vocals',
         p1_title: 'Melodic Atmospheres',
@@ -495,15 +486,12 @@
         modal_kicker: 'About w1zard',
         modal_title: 'Independent Music Producer',
         modal_body: 'w1zard focuses strictly on music production and beatmaking — crafting clean, atmospheric arrangements and energetic rhythm foundations for artists.',
-        modal_close: 'Got it',
-        focus_btn: 'Focus Viz',
-        focused_btn: 'Active Viz'
+        modal_close: 'Got it'
       },
       de: {
-        nav_featured: 'Spotify & Viz',
-        nav_catalog: 'Katalog',
+        nav_spotify: 'Spotify',
         nav_sound: 'Sound',
-        nav_bookings: 'Anfragen',
+        nav_bookings: 'Bookings',
         bio_btn: 'Producer Bio',
         cta_work: 'Work with w1zard',
         hero_badge: 'Independent Music Producer & Beatmaker',
@@ -511,17 +499,16 @@
         hero_title_2: 'precision.',
         hero_sub: 'w1zard produziert atmosphärische Melodien, tighte Drums sowie moderne Club- & Trap-Instrumentals — clean, fokussiert und gebaut für Artists.',
         hero_cta_primary: 'Auf Spotify hören',
-        hero_cta_secondary: 'Katalog ansehen',
-        feat_kicker: 'Offizieller Spotify Stream & Live Motion',
+        hero_cta_secondary: 'Beat anfragen',
+        feat_kicker: 'Offizieller Artist Stream',
         feat_title: 'w1zard auf Spotify',
-        viz_boost: 'Visualizer Boost',
-        viz_normal: 'Normale Welle',
-        bubble_badge: 'Liquid Glass Spotify Bubble',
-        viz_sub: 'Live Frequenz-Visualizer',
-        viz_switch_track: 'Nächster Track',
-        cat_kicker: 'Ausgewählte Produktionen',
-        cat_title: 'Production Katalog',
-        cat_sub: 'Klicke auf einen Track, um die Visualizer-Welle anzupassen.',
+        spotify_open_profile: 'Spotify Profil öffnen',
+        viz_idle: 'Kein Seitenton',
+        viz_live: 'Live Seitenton',
+        profile_kicker: 'Spotify Artist Profil',
+        profile_title: 'w1zard — Offizielle Releases & Profil',
+        profile_desc: 'Streame Releases und folge dem offiziellen Artist-Profil direkt auf Spotify.',
+        profile_cta: 'Spotify Profil besuchen',
         craft_kicker: 'Production Identity',
         craft_title: 'Gebaut für Artists & Vocals',
         p1_title: 'Melodic Atmospheres',
@@ -544,16 +531,13 @@
         modal_kicker: 'Über w1zard',
         modal_title: 'Independent Music Producer',
         modal_body: 'w1zard konzentriert sich rein auf Musikproduktion und Beatmaking — mit klaren Arrangements und energievollen Rhythmen für Artists.',
-        modal_close: 'Verstanden',
-        focus_btn: 'Viz Fokus',
-        focused_btn: 'Aktiv im Viz'
+        modal_close: 'Verstanden'
       }
     };
 
     let currentLang = localStorage.getItem('w1zard_lang') || 'en';
     const langToggle = document.getElementById('lang-toggle');
     const langLabel = document.getElementById('lang-label');
-    let isBoosted = false;
 
     function applyLanguage(lang) {
       currentLang = i18n[lang] ? lang : 'en';
@@ -570,17 +554,13 @@
       document.getElementById('input-name').placeholder = dict.ph_name;
       document.getElementById('input-email').placeholder = dict.ph_email;
       document.getElementById('input-msg').placeholder = dict.ph_msg;
-      document.getElementById('viz-mode-label').textContent = isBoosted ? dict.viz_normal : dict.viz_boost;
-
-      updateVizHeader();
-      renderTracks();
     }
 
     langToggle.addEventListener('click', () => {
       applyLanguage(currentLang === 'en' ? 'de' : 'en');
     });
 
-    // 2. Theme Switch + Spotify Embed Theme Sync
+    // 2. Light / Dark Mode Switch + Spotify Embed Theme Sync
     const htmlEl = document.documentElement;
     const themeToggle = document.getElementById('theme-toggle');
     const spotifyIframe = document.getElementById('spotify-artist-embed');
@@ -609,148 +589,134 @@
       applyTheme(!htmlEl.classList.contains('dark'));
     });
 
-    // 3. Tracks & Live Song Visualizer
-    const tracks = [
-      { title: 'mind control', bpm: 144, key: 'F Minor', tag: 'Dark Melodic', energy: 1.0, span: 'lg:col-span-2', gradient: 'from-purple-700 via-fuchsia-600 to-indigo-700' },
-      { title: 'midnight glass', bpm: 138, key: 'A Minor', tag: 'Atmospheric Trap', energy: 0.78, span: 'lg:col-span-1', gradient: 'from-violet-700 via-purple-600 to-purple-900' },
-      { title: 'violet drift', bpm: 128, key: 'C# Minor', tag: 'Bounce & Synth', energy: 0.88, span: 'lg:col-span-1', gradient: 'from-fuchsia-700 via-purple-700 to-slate-900' },
-      { title: 'afterhours pulse', bpm: 150, key: 'G Minor', tag: 'High Energy', energy: 1.15, span: 'lg:col-span-2', gradient: 'from-purple-800 via-violet-600 to-fuchsia-600' }
-    ];
-
-    let activeTrackIdx = 0;
-    const trackGrid = document.getElementById('track-grid');
-
-    function updateVizHeader() {
-      const t = tracks[activeTrackIdx];
-      const dict = i18n[currentLang];
-      document.getElementById('viz-track-title').textContent = t.title;
-      document.getElementById('viz-track-meta').textContent = `${dict.viz_sub} · ${t.bpm} BPM · ${t.key}`;
-    }
-
-    window.focusTrackViz = function(idx) {
-      activeTrackIdx = idx;
-      updateVizHeader();
-      renderTracks();
-    };
-
-    function renderTracks() {
-      const dict = i18n[currentLang];
-      trackGrid.innerHTML = tracks.map((t, idx) => {
-        const active = idx === activeTrackIdx;
-        return `
-          <article class="bento-card relative rounded-[28px] p-6 overflow-hidden ${t.span} flex flex-col justify-between gap-6">
-            <div class="spotlight-layer absolute inset-0"></div>
-            <div class="relative z-10 flex items-start justify-between gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${t.gradient} flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-purple-700/20">
-                0${idx + 1}
-              </div>
-              <span class="px-3 py-1 rounded-full text-xs font-medium bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
-                ${t.tag}
-              </span>
-            </div>
-            <div class="relative z-10 flex items-end justify-between gap-4">
-              <div>
-                <h3 class="text-xl font-semibold tracking-tight">${t.title}</h3>
-                <p class="text-xs text-[var(--text-secondary)] mt-1">${t.bpm} BPM · ${t.key}</p>
-              </div>
-              <button
-                type="button"
-                onclick="focusTrackViz(${idx})"
-                class="px-4 py-2 rounded-full text-xs font-semibold ${active ? 'bg-purple-600 text-white' : 'bg-purple-500/10 text-purple-700 dark:text-purple-300 hover:bg-purple-500/20'} spring-btn cursor-pointer"
-              >
-                ${active ? dict.focused_btn : dict.focus_btn}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-      bindCardInteractions();
-    }
-
-    document.getElementById('viz-cycle-btn').addEventListener('click', () => {
-      activeTrackIdx = (activeTrackIdx + 1) % tracks.length;
-      updateVizHeader();
-      renderTracks();
-    });
-
-    document.getElementById('viz-pulse-btn').addEventListener('click', () => {
-      isBoosted = !isBoosted;
-      document.getElementById('viz-mode-label').textContent = isBoosted ? i18n[currentLang].viz_normal : i18n[currentLang].viz_boost;
-    });
-
-    // Canvas Visualizer beside Spotify Embed
-    const vizCanvas = document.getElementById('song-visualizer');
+    // 3. Fixed Circular Visualizer driven strictly by Web Audio AnalyserNode from on-page audio
+    const vizCanvas = document.getElementById('circular-visualizer');
     const vizCtx = vizCanvas.getContext('2d');
-    let phase = 0;
+    const analyserStatusEl = document.getElementById('analyser-status');
 
-    function resizeVizCanvas() {
-      const rect = vizCanvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      vizCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      vizCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      vizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resizeVizCanvas();
-    window.addEventListener('resize', resizeVizCanvas);
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    const connectedMediaElements = new WeakSet();
 
-    function renderVisualizer() {
-      const w = vizCanvas.clientWidth;
-      const h = vizCanvas.clientHeight;
-      vizCtx.clearRect(0, 0, w, h);
-
-      const track = tracks[activeTrackIdx];
-      const ampScale = (isBoosted ? 1.35 : 0.9) * track.energy;
-      const barCount = 34;
-      const gap = 4;
-      const barWidth = Math.max(3, (w - gap * (barCount - 1) - 24) / barCount);
-      const startX = 12;
-
-      for (let i = 0; i < barCount; i++) {
-        const norm = i / barCount;
-        const waveA = Math.sin(phase * 2.4 + i * 0.42) * 0.5 + 0.5;
-        const waveB = Math.cos(phase * 1.5 - i * 0.25) * 0.5 + 0.5;
-        const env = Math.sin(norm * Math.PI);
-        const barH = Math.max(8, Math.min(h - 20, (waveA * 0.65 + waveB * 0.35) * (h * 0.68) * ampScale * (0.45 + 0.65 * env)));
-
-        const x = startX + i * (barWidth + gap);
-        const y = (h - barH) / 2;
-
-        const grad = vizCtx.createLinearGradient(0, y, 0, y + barH);
-        grad.addColorStop(0, '#E879F9');
-        grad.addColorStop(0.55, '#A855F7');
-        grad.addColorStop(1, '#6D28D9');
-
-        vizCtx.fillStyle = grad;
-        vizCtx.beginPath();
-        vizCtx.roundRect(x, y, barWidth, barH, barWidth / 2);
-        vizCtx.fill();
+    function connectOnPageMediaElement(mediaEl) {
+      if (!mediaEl || connectedMediaElements.has(mediaEl)) return;
+      try {
+        if (!audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioCtx();
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.smoothingTimeConstant = 0.82;
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          analyser.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        const source = audioCtx.createMediaElementSource(mediaEl);
+        source.connect(analyser);
+        connectedMediaElements.add(mediaEl);
+      } catch (err) {
+        // Cross-origin media or restricted context cannot be captured directly
       }
-
-      phase += (track.bpm / 140) * 0.045 * (isBoosted ? 1.4 : 1);
-      requestAnimationFrame(renderVisualizer);
     }
-    renderVisualizer();
 
-    // 4. Spotlight & Subtle 3D Tilt on Cards
-    function bindCardInteractions() {
-      document.querySelectorAll('.bento-card').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mx', `${x}px`);
-          card.style.setProperty('--my', `${y}px`);
+    // Attach to any <audio> or <video> element present on the page and observe future ones
+    document.querySelectorAll('audio, video').forEach((el) => {
+      connectOnPageMediaElement(el);
+      el.addEventListener('play', () => connectOnPageMediaElement(el));
+    });
 
-          const rx = ((y / rect.height) - 0.5) * -3.5;
-          const ry = ((x / rect.width) - 0.5) * 3.5;
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
+    const mediaObserver = new MutationObserver((mutations) => {
+      mutations.forEach((m) => {
+        m.addedNodes.forEach((node) => {
+          if (node.nodeType === 1) {
+            if (node.matches && node.matches('audio, video')) {
+              connectOnPageMediaElement(node);
+            }
+            node.querySelectorAll && node.querySelectorAll('audio, video').forEach(connectOnPageMediaElement);
+          }
         });
       });
+    });
+    mediaObserver.observe(document.body, { childList: true, subtree: true });
+
+    function drawCircularVisualizer() {
+      const w = vizCanvas.width;
+      const h = vizCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const baseRadius = Math.min(w, h) * 0.28;
+      const maxBarLen = Math.min(w, h) * 0.16;
+      const barCount = 48;
+
+      vizCtx.clearRect(0, 0, w, h);
+
+      let hasActiveSignal = false;
+      if (analyser && freqData && audioCtx && audioCtx.state === 'running') {
+        analyser.getByteFrequencyData(freqData);
+        for (let i = 0; i < freqData.length; i++) {
+          if (freqData[i] > 2) {
+            hasActiveSignal = true;
+            break;
+          }
+        }
+      }
+
+      const dict = i18n[currentLang];
+      analyserStatusEl.textContent = hasActiveSignal ? dict.viz_live : dict.viz_idle;
+
+      // Subtle inner ring
+      vizCtx.beginPath();
+      vizCtx.arc(cx, cy, baseRadius - 6, 0, Math.PI * 2);
+      vizCtx.strokeStyle = 'rgba(168, 85, 247, 0.24)';
+      vizCtx.lineWidth = 1.5;
+      vizCtx.stroke();
+
+      // Fixed radial bars (rests at minimum height when no on-page audio is playing)
+      for (let i = 0; i < barCount; i++) {
+        const angle = (i / barCount) * Math.PI * 2 - Math.PI / 2;
+        const binIndex = hasActiveSignal && freqData ? Math.floor((i / barCount) * Math.min(freqData.length - 1, 96)) : 0;
+        const normalized = hasActiveSignal && freqData ? freqData[binIndex] / 255 : 0;
+        const barLen = 3 + normalized * maxBarLen;
+
+        const x1 = cx + Math.cos(angle) * baseRadius;
+        const y1 = cy + Math.sin(angle) * baseRadius;
+        const x2 = cx + Math.cos(angle) * (baseRadius + barLen);
+        const y2 = cy + Math.sin(angle) * (baseRadius + barLen);
+
+        vizCtx.beginPath();
+        vizCtx.moveTo(x1, y1);
+        vizCtx.lineTo(x2, y2);
+        vizCtx.strokeStyle = hasActiveSignal ? '#C084FC' : 'rgba(168, 85, 247, 0.45)';
+        vizCtx.lineWidth = 3;
+        vizCtx.lineCap = 'round';
+        vizCtx.stroke();
+      }
+
+      requestAnimationFrame(drawCircularVisualizer);
     }
+    drawCircularVisualizer();
+
+    // 4. Spotlight & Subtle 3D Tilt on Cards
+    document.querySelectorAll('.bento-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+
+        const rx = ((y / rect.height) - 0.5) * -3.5;
+        const ry = ((x / rect.width) - 0.5) * 3.5;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
 
     // 5. Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
